@@ -1,0 +1,994 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+
+\usepackage{mathtools,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{101010}
+\definecolor{charcoal}{HTML}{262626}
+\definecolor{slate}{HTML}{474747}
+\hypersetup{pdftitle={How often can a radical lose its primitive divisors?},
+ pdfauthor={Mack Grenfell},pdfsubject={Exceptional orders and primitive prime ideals},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape How often can a radical lose its primitive divisors?}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\pdfsuppressptexinfo=15
+\pdfinfoomitdate=1
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\linespread{1.055}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\para}[1]{\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\simple}{\mathcal S}
+\newcommand{\ex}{\mathcal E}
+\begin{document}
+\color{ink}\thispagestyle{first}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries\color[HTML]{111111}How often can a radical lose\\its primitive divisors?\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 16 December 2026}\par}
+\endgroup\vspace{10pt}
+\noindent\begingroup\small\textbf{Abstract.}
+Given an order $n$, we ask whether some radical of a rational
+number has no primitive prime ideal at that order. We prescribe the
+reduced order $v$ obtained by descent over $\Q^{\rm ab}$. As
+$v\to\infty$, the logarithm of the least such $n$ is asymptotic
+to $\ph(v)\log 2$ if $4\nmid v$ and to half that quantity if $4\mid v$.
+The logarithm of the natural density has the opposite leading term.
+For radicals of algebraic numbers with underlying degree and
+cyclotomic intersection bounded as in \eqref{range}, the density of orders
+admitting loss of a fraction $\delta$ of the predicted weight is
+$\exp(-(\delta+o(1))T)$ at weight threshold $T$ and reduced order
+at least $\log T$. We use the number-field $abc$ inequality of
+Alp\"oge, Anonymous and Claude. The matching constructions are
+unconditional.\par\endgroup
+
+\section{The exceptional orders}
+
+For a nontorsion algebraic number $x\ne0$, let $K_x=\Q(x)$ and let
+$h(x)$ be the absolute logarithmic height. Define
+\[
+ \simple_j(x;X)=\frac{1}{[K_x:\Q]}
+ \sum_{\substack{\p\mid p,\ p>X\\ \ord_{\p}(x)=j\\v_\p(x^j-1)=1}}
+       \log\N\p .
+\]
+The order is taken in the residue field at a place where $x$ is a unit.
+The valuation is the integral ideal exponent. The cutoff concerns the
+rational prime $p$. A primitive ideal at $j$ has order $j$, and is
+called simple when its exponent is one.
+
+\begin{theorem}[Numbers with a rational power]\label{rational}
+Assume the field inequality in Section~\ref{abc}.
+Consider all nonzero nontorsion $\alpha$ with a positive power in
+$\Q$. Put $k=[\Q^{\rm ab}(\alpha):\Q^{\rm ab}]$ and
+$v=n/(n,k)$. Write $\mathcal B_v$ for the orders $n$ for which some
+such $\alpha$ has this reduced order $v$ and no primitive ideal at $n$.
+Put
+\[
+ c_v=\begin{cases}
+ \frac12\log2,&4\mid v,\\
+ \log2,&4\nmid v.
+ \end{cases}
+\]
+Then $\mathcal B_v$ has natural density for all sufficiently large $v$,
+and
+\begin{equation}\label{fixed}
+ \log\min\mathcal B_v\sim-\log\dens\mathcal B_v\sim c_v\ph(v).
+\end{equation}
+With $\mathcal B(U)=\bigcup_{v\ge U}\mathcal B_v$ and
+$Z(n)=\max\{v:n\in\mathcal B_v\}$ (empty maximum zero), we have
+\begin{align*}
+ \log\dens\mathcal B(U)&\sim
+ -\frac{\log 2}{2e^{\gamma_{\!E}}}\frac{U}{\log\log U},\\
+ \max_{n\le N} Z(n)&\sim
+ \frac{2e^{\gamma_{\!E}}}{\log2}\log N\,\log\log\log N ,
+\end{align*}
+where $\gamma_{\!E}$ is Euler's constant. All three assertions also
+hold for absence of a simple primitive ideal over $p>v^{2-\eps}$,
+for each fixed $0<\eps<1$.
+\end{theorem}
+
+Corollary~\ref{finite} computes the minimum using two or four products of
+primes. Density means natural density. All logarithms are natural.
+The witness can depend on $n$. For an odd prime $v$, let $g$ be the
+product of the primes dividing $2^v-1$. Take $n=vg$ and $\alpha=2^{1/g}$
+as in \cite[after Corollary 5]{Own}. Then $k=g$ by Section~\ref{hull}.
+Order $n$ would force order $v$ for $2$ in characteristic dividing
+$g$, hence dividing $n$, which is impossible.
+
+\para{Partial loss and varying fields}
+Choose a presentation
+\begin{equation}\label{pres}
+ \alpha^k=\gamma=\xi\beta,\qquad [K_\alpha:K_\gamma]=k,\qquad
+ \ord(\xi)=t,\quad b=[K_\beta:\Q].
+\end{equation}
+Here $k\ge1$ need not be canonical and $\beta$ is nonzero and nontorsion.
+Put
+\[
+ g=(n,k),\quad v=n/g,\quad h=h(\beta)=h(\gamma),\quad
+ H=\ph(v)h,\quad I_t=[K_\beta\cap\Q(\mu_t):\Q].
+\]
+Order $n$ upstairs forces order $v$ downstairs. We allow
+\begin{equation}\label{range}
+ b\le \sqrt v/(\log v)^3,\qquad I_t\le\log v/\log\log v .
+\end{equation}
+Neither $t$ nor $k$ has an upper bound. In particular $I_t=1$ for
+$t=1$ or for rational $\beta$. Write $\lambda$ for Carmichael's
+function. Fix $A>0$ and $0<\eps<1$. Define
+\begin{equation}\label{cut}
+ X_v=h\begin{cases}
+ v^{2-\eps},& b\le(\log v)^A,\\
+ v^{1-\eps}\lambda(v)/b,& b>(\log v)^A,\quad \lambda(v)h/b\ge v^{\eps/2},\\
+ v^{1-\eps},&\text{otherwise}.
+ \end{cases}
+\end{equation}
+On prime powers and on a density-one set of \emph{reduced} orders,
+$\lambda(v)=v^{1-o(1)}$ by the prime-power formula and
+\cite[Theorem 2]{EPS}. There the second line applies for
+$(\log v)^A<b\le v^{1/2-\eps/2}$ and gives $h v^{2-\eps-o(1)}/b$,
+using the height lower bound in Section~\ref{abc}.
+
+\begin{theorem}[Sharp exponential rate]\label{main}
+Assume the field inequality of Section~\ref{abc}. Fix $0<\delta\le1$.
+Let $\ex_\delta(T)$ consist of the positive integers $n$ admitting
+some presentation \eqref{pres}--\eqref{range} with
+\[
+ v\ge\log T,\qquad H\ge T,\qquad
+ \simple_n(\alpha;X_v)\le(1-\delta)\ph(n)h(\alpha).
+\]
+For all sufficiently large $T$ this set has natural density, and
+\begin{equation}\label{rate}
+ \log\dens\ex_\delta(T)=-(\delta+o(1))T .
+\end{equation}
+The same holds with the cutoff replaced everywhere by zero.
+In both versions one may instead count all primitive ideals with
+weight multiplied by $v_\p(\alpha^n-1)$. Thus at $\delta=1$ the
+rate also holds for absence of any primitive ideal.
+For every fixed $\eta>0$ the corresponding proportions in $[1,N]$
+have the same logarithmic asymptotic uniformly when
+$\log N\ge(\delta+\eta)T$.
+\end{theorem}
+
+The event is a union over all the indicated fields and numbers.
+The lower bound on proportions in Theorem~\ref{main} already holds for $\gamma=2^j$
+with $t=1$ and requires no $abc$ input.
+The condition $v\ge\log T$ can be replaced by any prescribed
+$V(T)\to\infty$ with $V(T)=o(T)$.
+
+\para{What enters the proof}
+Schinzel \cite{Sch} finds primitive ideals of $A^m-\zeta_k B^m$
+when $m$ is sufficiently large in terms of the degree and $k$.
+Pineda Montoya \cite[Appendix E]{Stewart} obtains the quadratic
+scale for simple primes in bounded degree and transfers through
+irreducible binomials away from primes dividing the exponent.
+His \cite[Theorem 10.3]{Small} supplies a simple-weight estimate
+in growing degree under the same field inequality.
+We use his Frobenius argument \cite[Appendix A]{Large} for the
+first line of \eqref{cut}.
+
+The related work \cite[Sections 2, 13 and 14]{Own} gives a descent
+through radicals, common sets of orders for large-prime estimates
+and a conditional simple-weight estimate at polylogarithmic degree.
+Here we ask how often \emph{any} witness in an entire family can fail,
+with the witness chosen after the original order. We first reduce
+the worst possible loss to primes
+dividing $n$, including at wild primes. We then bound a union over
+the possible sets of such primes. The lower bound needs a way to
+realize a prescribed partial loss without knowing how the individual
+prime factors are distributed.
+
+\section{Exact reduction to divisibility}
+
+For fixed $v,\gamma,X$ write $w_p$ for the contribution of $p$ to
+$\simple_v(\gamma;X)$. Then $0\le w_p\le\log p$ by the local degree
+formula. Write $W=\sum_p w_p$.
+\begin{lemma}\label{binom}
+For every presentation \eqref{pres},
+\begin{equation}\label{loss}
+ \frac{\simple_n(\alpha;X)}{\ph(n)h(\alpha)}
+ \ \ge\ \frac{W-\sum_{p\mid n}w_p}{H}.
+\end{equation}
+Equality holds if every prime divisor of $k$ divides $n$.
+For fixed $n,v,\gamma$, whenever any presentation exists, the
+minimum on the left is attained with $k_0=n/v$.
+\end{lemma}
+\begin{proof}
+Taking the norm over the full binomial orbit gives
+\[
+ N_{K_\alpha/K_\gamma}(\Phi_n(\alpha))
+      =\pm\Phi_v(\gamma)^{\ph(n)/\ph(v)} .
+\]
+Indeed the $k$th power map on primitive $n$th roots gives primitive
+$v$th roots with equal fibres. For $p\nmid n$ the positive
+valuations on each side are precisely the primitive ones, with their
+full multiplicities. At units all valuations in the norm are nonnegative
+and at nonunits there is no positive contribution. The normalized
+weight is multiplied by $\ph(n)/(k\ph(v))$.
+
+Let $\q$ be simple downstairs and $p\nmid n$. Write $k=p^a k'$ with
+$p\nmid k'$. The step adjoining $\alpha^{p^a}$ is unramified at
+$\q$ since the prime-to-$p$ binomial has unit discriminant there.
+The relative ramification index $e$ upstairs is therefore at most
+$p^a$. At a contributing ideal put $y=\alpha^n-1$ of valuation $r\ge1$.
+Then
+\[
+ (1+y)^{k/g}-1=\gamma^v-1
+\]
+has valuation $e$. Since $p\nmid g$, all positive-degree coefficients
+below degree $p^a$ are divisible by $p$, so those terms have valuation
+at least $e+1$. All other terms have valuation at least $p^a r$.
+Hence $p^a r\le e\le p^a$ and $r=1$. This proves \eqref{loss}.
+When $p\nmid k$ the extension is unramified and the same identity
+preserves the valuation exactly, giving equality off $nk$ as in
+\cite[Proposition E.5]{Stewart}. Primes dividing $n$ cannot contribute
+upstairs. Finally $k_0=g$ divides $k$ and irreducibility of
+$X^k-\gamma$ implies that of $X^{k_0}-\gamma$ by substitution.
+Taking a $k_0$th root therefore attains equality.
+\end{proof}
+
+For the sum with full multiplicities the norm identity gives
+equality in \eqref{loss} with the corresponding weights for every
+$k$. In particular for absence of \emph{any} primitive ideal it gives the
+exact criterion that every rational prime supporting order $v$
+downstairs divides $n$. For fixed $v,\gamma,\xi,\beta,X$ the existence of some
+admissible exponent realising each of the events in
+Theorem~\ref{main} is periodic in $n$. Indeed $v\mid n$
+is required, the support is finite, and irreducibility for $k_0=n/v$
+is periodic by the binomial criterion of Capelli \cite[Ch.~VI, \S9]{Lang}.
+One excludes prime divisors $q$ of $k_0$ for which $\gamma$ is a
+$q$th power in $K_\gamma$, and multiples of four if
+$\gamma\in-4K_\gamma^4$. Only finitely many $q$ occur by Northcott's
+theorem, since their roots would have height $h/q$.
+
+\section{The weight before taking the radical}\label{abc}
+We assume the third conjunct of \cite{ABC}. For a number field $F$
+of degree $f$ write $\Delta_F=\log|\disc F|/f$. For $x\ne0,1$ let
+$R_F(x)$ count each finite prime at which $x$ or $1-x$ has nonzero
+valuation once, weighted by $\log\N\p/f$. The input is
+\[
+ h(x)\le (1+1/(u+1))R_F(x)
+ + 2^{2^{65536(u+2)}}\left(\Delta_F+
+            (1+\log f)^{2^{8192(u+2)}}\right)
+ \qquad (u=0,1,\ldots).
+\]
+This is Hypothesis 10.2 of \cite{Small}. The statement quantifies over
+all number fields. It uses logarithmic height divided by $f$, counting
+complex places twice before division, and multiplicative valuation one
+for a unit. The sign of $1-x$ does not affect the support. The
+comparison in \cite{MIT} is for the proof of this input. The deductions
+here are written proofs. We use the height lower bound
+$h^{-1}\ll b\log^3(2b)$ from Dobrowolski's theorem as in
+\cite[(10.3)]{Small}. In particular $h^{-1}\ll\sqrt v$.
+
+\begin{proposition}\label{full}
+Uniformly under \eqref{range}, as $v\to\infty$,
+\[
+ \simple_v(\gamma;X_v;\ p\nmid R)=(1+o(1))H,\qquad
+ R=\lcm(v,t).
+\]
+The extra argument indicates restriction of the sum. The total positive
+finite weight of $\Phi_v(\gamma)$ is at most $H+v^{o(1)}$.
+\end{proposition}
+\begin{proof}
+For every nontorsion $x$ the total positive finite weight of
+$\Phi_d(x)$ is at most
+\begin{equation}\label{total}
+ h(\Phi_d(x))\le \ph(d)h(x)+O(2^{\omega(d)}\log(2d))
+\end{equation}
+by \cite[Proposition 8.1]{BGH}, or the triangle inequality for $d=1$.
+Here $\omega$ counts distinct prime divisors. We first obtain the
+simple lower bound without the size cutoff. The passage through
+the roots of unity adapts \cite[Theorem 10.3]{Small} and the mean over
+two cyclotomic orbits in \cite[Section 2]{Own}.
+
+\para{Smaller twists}
+Suppose $\log\log(3R)\le \sqrt{I_t\log v}=o(\log v)$.
+Take $r$ to be the product of primes dividing $v$ up to
+$\sqrt{\log v}$ and $a=v/r$. Thus $r=v^{o(1)}$ and
+$a\ph(r)\asymp\ph(v)$ by Mertens' estimate between $\sqrt{\log v}$
+and $\log v$, with the larger prime divisors contributing a bounded
+factor. In $F=K_\beta(\mu_{tr})=K_\gamma(\mu_{tr})$ we have
+\[
+ f\le btr,\qquad \Delta_F\le 2(b-1)h+\log b+\log(tr)
+\]
+by the discriminant calculation of \cite[(10.3)]{Small}. For each
+fixed $u$ the additive term of the field inequality divided by $ah$
+is $O_u(v^{-1/2+o(1)})$, since $\log(tr)=v^{o(1)}$.
+
+For every primitive $r$th root $y$ apply the inequality to
+$x=\gamma^a/y$. The positive finite weight of $1-x$ is at most
+$ah+\log2$, and its distinct weight is at least $R_F(x)-2h$.
+Twice the latter minus the former is a lower bound for the simple
+weight. Removing primes over $R$ costs at most $\log R$. Letting
+$v$ grow first and then $u$, the resulting lower bound is
+$(1-o(1))ah$ uniformly in $y$.
+
+The contacts for different $y$ are disjoint off $R$. There the
+extension over $K_\gamma$ is unramified and the contacts have
+the valuation of $\gamma^v-1$. The eligible orders are precisely
+$d\mid v$ with $d/(d,a)=r$. The sum of $\ph(d)$ over these orders
+is $a\ph(r)$ by taking preimages of primitive $r$th roots.
+Subtract \eqref{total} for all such $d<v$. The total error
+$O(\tau(v)2^{\omega(v)}\log(2v))=v^{o(1)}$ is $o(H)$, where $\tau$
+counts divisors. This gives the required lower bound. This subtraction
+suffices here because $vh$ grows at least as fast as a constant times
+$\sqrt v$.
+
+\para{Averaging over twists}
+In $K_\beta(\mu_R)$ write a primitive $v$th root as $z$, and put
+$u_z=z/\xi$, $L=\ord(u_z)$ and $J=R/L$. Off $R$ the simple contacts
+of $\gamma-z$ are those of $\beta-u_z$. Both cyclotomic extensions
+over $K_\gamma$ and $K_\beta$ are unramified there. The sums for
+different $z$ are disjoint.
+
+For fixed $\xi$ and uniform $z$ one has $J=v/(v,L)$, since unequal
+prime-power exponents in $v,t$ give the larger exponent in $L$.
+For $d\mid v$, $d\mid J$ confines the exponent of $z$ to one
+residue modulo $d$. Indeed the quotient of any two such $z$ has
+order dividing $v/d$, by taking the gcd of $v$ with the lcm of
+the two orders $L$. Therefore
+\begin{equation}\label{tail}
+ \Pr(d\mid J)\le1/\ph(d),\qquad
+ \Pr(J>v^\eta)\le v^{-\eta+o(1)},\qquad \mathbb E J\le\tau(v)
+\end{equation}
+for fixed $\eta>0$. The last bound uses $\sum_{d\mid J}\ph(d)=J$.
+
+Now average also over independent uniform primitive $t$th roots
+$\xi'$. Conditional on $L$, $z/\xi'$ is uniform among primitive
+$L$th roots by cyclotomic symmetry. Hence the mean positive weight
+per root is at most
+\[
+ h+O(2^{\omega(L)}\log(2L)/\ph(L))
+\]
+by \eqref{total}. The mean of this error over $L$ is at most
+$R^{-1+o(1)}\tau(v)$ by \eqref{tail}. For any nonnegative statistic
+invariant under automorphisms fixing $\beta$, its mean over $z$ at
+our specified $\xi$ is at most $I_t$ times the joint mean, since
+the orbit of $\xi$ has size $\ph(t)/I_t$. In particular the contribution
+per root from $J>v^\eta$ for fixed $\xi$ is $o(h)$ for every
+fixed $\eta>0$.
+
+\para{Larger twists}
+If $\log\log(3R)>\sqrt{I_t\log v}$ then
+$I_t/\log\log R=o(1)$. On $J\le\sqrt v$ we have $L\ge\sqrt R$.
+Theorem 10.3 of \cite{Small}, with branch parameter one and exponent
+$1/2$, gives simple weight per root averaged over all primitive
+$L$th roots equal to $h(1+O(1/\log\log R))$.
+Indeed $b\le\sqrt v\le L\exp(-\sqrt{\log L})$ for large $v$ in
+this range, since $\log\log R>\sqrt{\log v}+o(1)$.
+For completeness the smaller-twist proof at order $L$ for $\beta$
+with twist one also gives the required quantitative estimate. Take
+$u=\lfloor(\log\log L)/(2^{18}\log 2)\rfloor$. The logarithm of
+the double exponential coefficient is $O((\log L)^{1/4})$ and
+$2^{8192(u+2)}\log(1+\log f)=O((\log L)^{1/32}\log\log L)$.
+Thus the relative additive error remains $L^{-1/2+o(1)}$ or smaller
+and the loss in the radical coefficient is $O(1/\log\log L)$.
+
+Removing the primes over $R$ outside $L$ costs at most
+$\log v/\ph(L)$ per root, since they divide $v$.
+The joint mean is thus at least
+$h(1-O(1/\log\log R)-v^{-1/2+o(1)})$.
+For each $\xi'$ the mean over $z$ is at most $h+v^{-1+o(1)}$
+by \eqref{total} at $v$ for $\xi'\beta$. Apply the orbit bound to
+the deficit from this common upper bound. This proves the required
+lower bound for our $\xi$.
+
+\para{Rational primes}
+Retain only $J\le v^\eta$ with $0<\eta<\eps/8$.
+At a contact off $R$ the order of $\beta$ is $L$.
+In particular $p^j\equiv1\bmod v/J$ for some residue degree $j\le b$.
+In the unit group modulo $m=v/J$ there is a cyclic direct factor
+of order $\lambda(m)$. Its elements of order at most $b$ number at
+most $b\tau(\lambda(m))$. Also $\ph(m)/\lambda(m)\le
+\ph(v)/\lambda(v)$ by surjectivity of reduction and the exponent
+bound on its kernel. Lifting and summing over $J$ gives at most
+\[
+ v^{\eta+o(1)} b\ph(v)/\lambda(v)
+\]
+residues modulo $v$. The last cutoff in \eqref{cut} costs
+$O(X_v)=o(H)$ by Chebyshev's bound and the fact that a rational prime
+contributes at most $\log p$. For the second cutoff put
+$Y=\max(X_v,v^{1+\eta})$.
+By Brun--Titchmarsh \cite{MV} the sum of $\log p$ in one reduced class
+up to $Y$ is at most
+$2Y\log Y/(\ph(v)\log(Y/v))\ll_\eta Y/\ph(v)$.
+For the second cutoff this gives relative cost at most
+\[
+ O_\eta\left(v^{\eta-\eps+o(1)}
+     +v^{2\eta+o(1)} b/(\lambda(v)h)\right).
+\]
+Both terms tend to zero by the condition on $\lambda(v)h/b$.
+\para{Polylogarithmic degree}
+We record the refinement of \cite[Lemmas A.3--A.8]{Large}
+used for the first cutoff. At order $L$, with $b\le(\log L)^{A'}$
+for fixed $A'>A+1$, outside simple weight
+$O(L^{1-c_0}h)$ for some $c_0>0$, a Frobenius lift sends $\beta$
+to $\zeta\beta^{\pm1}$ with $\zeta$ torsion of order $\le2b^4$.
+
+Indeed put $s=\log L$. Possible residues $r=p\bmod L$ satisfy
+$r^j=1$ for some $j\le b$, giving at most $L^{c+o(1)}$ choices,
+$c=A'/(A'+1/2)$. For each $q^a\Vert L$ put
+$d_q=(j,\ph(q^a))$. The number of roots for fixed $j$ is at most
+$2\prod d_q$. When $q^a/d_q\le\sqrt s$, each triple
+$(a,d_q,\ph(q^a)/d_q)$ determines $q$, giving at most
+$s^{1/2+o(1)}$ such factors by the divisor bound. Their log
+contribution is $o(s)$. Else $\log d_q\le c\log(q^a)$.
+Summing over $j$ proves the claim.
+
+\newpage
+\noindent Fix $a_0$ with $c+1/a_0<1$. Choose a prime in a normal closure and
+a Frobenius lift $\sigma$ at each ideal. If the first $a_0$ iterates
+$\sigma^i\beta$, starting at $i=0$, are independent modulo torsion,
+choose by pigeonhole one nonzero vector per residue $r$ with entries of size $\le\lceil L^{1/a_0}\rceil$
+annihilating $(1,r,\ldots,r^{a_0-1})$ modulo $L$. The corresponding
+monomial minus one is nonzero and vanishes at that prime. Group by
+$r$ and the tuple of conjugates. Each group uses a field of degree
+at most $b^{a_0}$ containing $K_\beta$. Different base ideals give
+distinct primes there. Both the number of tuples per residue and
+the relative degree are at most $b^{a_0-1}=L^{o(1)}$.
+The product formula bounds the total simple
+weight by $L^{c+1/a_0+o(1)}h$, since each monomial minus one has
+height at most $a_0\lceil L^{1/a_0}\rceil h+\log2$.
+
+Otherwise the initial independent segment spans a $\sigma$-stable
+rational space modulo torsion of dimension below $a_0$. Its finite
+order action has exponent dividing the fixed lcm $B$ of integers
+$j$ with $\ph(j)\le a_0$. Thus $\sigma^B\beta/\beta$ is torsion
+of order $e\le2b^4$ by the degree bound $b^2$ and $\ph(e)^2\ge e/2$.
+Hence $L\mid e(r^B-1)$, giving at most
+$\sum_{e\le2b^4}2eB^{\omega(L)}=L^{o(1)}$ residues. Repeat the
+two-variable argument with coefficients at most $\lceil\sqrt L\rceil$.
+Nonzero differences cost $L^{1/2+o(1)}h$. A vanishing difference
+forces equal absolute exponents by heights, giving the asserted
+torsion relation.
+
+Take the exceptional condition downstairs to be that no such lift
+exists. By the joint mean and orbit bound its contribution per root
+on $L\ge v^{1-\eta}$ is $o(h)$. On retained nonexceptional contacts, reduction gives $L\mid e(p\mp1)$ for some
+$e\le 2b^4$. Thus $v\mid Je(p\mp1)$, at most $v^{\eta+o(1)}$
+residues modulo $v$ in total. Brun--Titchmarsh as above at the
+first cutoff costs $o(H)$ since $h^{-1}=v^{o(1)}$ here.
+\end{proof}
+
+\section{The cost of blocking primes}
+
+Here we bound proportions in $[1,N]$ with estimates independent of
+$N$. Use $\Pr_N$ and $\mathbb E_N$ for the uniform probability
+and mean there. Fix a loss fraction $\delta>0$. By
+Lemma~\ref{binom} and Proposition~\ref{full}, failure requires
+\begin{equation}\label{block}
+ \sum_{p\mid n} w_p\ge (\delta-o(1))H ,
+\end{equation}
+where we count only simple contributions above the cutoff and
+off $R$. A loss of full multiplicity weight implies at least the same
+fractional loss of simple weight, since both use the same benchmark.
+Thus \eqref{block} suffices for every upper bound. Since $w_p\le\log p$, we already
+have $\log n\ge(\delta-o(1))T$. Thus, for every fixed $\eta>0$,
+the event is empty on $[1,N]$ if $\log N\le(\delta-\eta)T$
+and $T$ is sufficiently large. We never apply
+the cap $w_p\le\log p$ to weights with multiplicity.
+
+\para{A specified base}
+For any finitely supported $0\le w_p\le\log p$, nonnegative
+expansion over squarefree divisors gives
+\begin{equation}\label{mgf}
+ \mathbb E_N\exp\left(s\sum_{p\mid n}w_p\right)
+ \le\prod_p\left(1+\frac{\exp(sw_p)-1}{p}\right),\qquad s>0,
+\end{equation}
+since $\lfloor N/d\rfloor/N\le1/d$. Take $s=1-1/\sqrt{\log v}$.
+The logarithm on the right is at most
+\[
+ v^{1/4}+\exp(-\sqrt{\log v}/4)\sum_p w_p=o(H).
+\]
+For $p\le v^{1/4}$ use a bound of one per term. Above this threshold
+use $\exp(sw_p)-1\le w_p p^s$. We have used \eqref{total} and
+$H\gg\sqrt v/\log\log v$. Markov's inequality bounds the probability
+of \eqref{block} by $\exp(-(\delta-o(1))H)$.
+
+\para{Counting the bases}
+The number of $\beta$ of degree $b$ with $h(\beta)<2U$ is at most
+\begin{equation}\label{north}
+ \exp\big(O(b\log(2b)+b^2 U)\big).
+\end{equation}
+Indeed \cite[Theorem 1.2]{Dub} counts algebraic numbers of degree
+$b$ directly. Use the Mahler measure bound
+$\max(\exp(2bU),38b^{3/2}(\log b)^2)$.
+For bounded degrees the elementary coefficient bound suffices.
+For fixed $v$ start dyadic height intervals $[U,2U)$ at
+\[
+ U_0=\max(T/\ph(v),c/\sqrt v)
+\]
+with $c>0$ small enough for the height lower bound. The logarithm
+in \eqref{north} is $o(\ph(v)U)$ uniformly. Indeed
+$b^2/\ph(v)\ll\log\log v/(\log v)^6$ and
+$b\log(2b)\ll\sqrt v/(\log v)^2$. For $t\le v^8$ the
+$O(v^{16})$ possible twists and the possible degrees are absorbed
+in the same error. No enumeration of $k$ is necessary.
+
+Summing the exponential bounds over the height intervals therefore
+costs at most
+\begin{equation}\label{vsum}
+ \exp\left(-(\delta-o(1))\max(T,c\ph(v)/\sqrt v)\right)
+\end{equation}
+per $v$. The errors tend to zero with $v$, uniformly in $T,N$.
+Summing for $V(T)\le v\le T^4$ costs $\exp(-(\delta-o(1))T)$,
+and the tail for $v>T^4$ is smaller by the lower bound on $\ph(v)$.
+
+\para{Arbitrarily large twists}
+When $t>v^8$, each $L=\ord(z/\xi)$ satisfies $L\ge t/v>v^7$.
+We count possible $\beta,L$ independently of $t$.
+For a primitive $L$th root $u$, the normalized simple weight
+from $\beta-u$ above a given $p\nmid R$ is at most
+$b\log p/\ph(L)$. Indeed the orbit over $K_\beta$ has size at least
+$\ph(L)/b$. Each member has the same weight over $p$, and the contacts
+are disjoint. Passing to $K_\beta(\mu_R)$ preserves this count off $R$.
+
+Let $\mathcal P$ contain exactly the rational primes below positive
+valuations of $\beta^L-1$. Write
+\[
+ Y(n)=\sum_{p\in\mathcal P,\ p\mid n}\log p,\qquad
+ \sum_{p\in\mathcal P}\log p\le B=b(Lh+\log2)
+\]
+by the height inequality. If \eqref{block} holds, at least one
+of the $\ph(v)$ roots $z$ loses weight $\ge\delta h/2$ for all
+large $v$. Thus
+\[
+ Y(n)\ge\frac{\delta\ph(L)h}{2b}\ge h L^{4/5}
+\]
+since $b\le L^{1/14}$. By \eqref{mgf} with $s=1/2$ the logarithm
+of the mean of $\exp(Y/2)$ is at most
+$\sum_{p\in\mathcal P}p^{-1/2}\le2\sqrt{B/\log 2}=o(hL^{4/5})$,
+using $h\ge c L^{-1/14}$. The probability is at most
+$\exp(-hL^{4/5}/3)$ for $L$ large.
+Use \eqref{north} again in dyadic intervals starting at
+$\max(cL^{-1/14},T L^{-1/7})$, since $T\le H\le vh$.
+The log count is $o(UL^{4/5})$. Summing over $L>V(T)^7$ now
+costs at most
+\[
+ \sum_{L>V(T)^7}\exp\left(-c_1\max(L^{4/5-1/14},T L^{4/5-1/7})\right)
+\]
+for an absolute $c_1>0$. Its logarithm divided by $T$ tends to
+$-\infty$. This completes the upper bound in Theorem~\ref{main}.
+
+\para{Existence of density}
+For fixed sufficiently large $T$, the same convergent majorants
+show that the union outside any sufficiently large finite list
+of data has arbitrarily small upper density. More explicitly, truncate
+$v$ and $h$ in the first sum. In the second sum truncate $L$ and
+$h$, which bounds $v$ and $t$ because $v^7<L$ and $t\le vL$.
+Only finitely many bases remain by \eqref{north}. Lemma~\ref{binom}
+and the periodicity argument following it give a finite union of
+periodic sets. Approximation from inside proves the density assertion.
+
+\section{Realizing an arbitrary loss}
+
+Take $0<\delta<1$. Let $j$ be the product of the primes up to
+\[
+ \min\big((\log T)/3,\ (\log(T/V(T)))/2\big).
+\]
+Then $j\to\infty$, $j=o(T/V(T))$, $j\le T^{1/3+o(1)}$ and
+$\ph(j)/j\to0$. Choose the first prime $v\ge1+T/(j\log2)$.
+By the prime number theorem, $v>j$, $v\ge V(T)$ and, for
+$\gamma=2^j$,
+\[
+ T\le H=(v-1)j\log2\sim T.
+\]
+If $2^j$ has order $v$ modulo $p$, then the order of $2$ modulo $p$ is
+$vd$ for some $d\mid j$, since $v$ is prime to $j$. Consequently
+\[
+ \log p\le \log\Phi_{vd}(2)
+ =\ph(v)\ph(d)\log2+O(1)\le H\frac{\ph(j)}j+O(1)=o(H).
+\]
+The absolute error follows by M\"obius inversion and convergence
+of $\sum_{a\ge1}|\log(1-2^{-a})|$.
+
+Let $M$ be the full primitive weight, including multiplicities,
+for $2^j$ at $v$. We have $M\le\log\Phi_v(2^j)=H+O(1)$.
+Select primitive primes one at a time until the remaining full
+weight is at most $(1-\delta)H$. Take $Q$ to be their product,
+possibly one. Before the last selection the removed weight is
+at most $\delta H+O(1)$, and each selected prime costs only
+$\log p$ in $\log Q$, regardless of multiplicity. The bound on
+the last prime therefore gives $\log Q\le(\delta+o(1))T$.
+Every selected $p$ is $1\bmod v$, so $(Q,j)=1$.
+For every
+\[
+ n=vQ\ell,\qquad (\ell,j)=1,\qquad k=Q\ell,\qquad
+ \alpha=2^{j/k}
+\]
+the binomial is irreducible by Eisenstein for $2^{1/k}$ and
+$(j,k)=1$. The selected primes are all blocked. The norm identity
+proves the required loss even at cutoff zero with full multiplicity.
+These $n$ have density $\ph(j)/(jvQ)\ge\exp(-(\delta+o(1))T)$.
+For the finite interval it suffices to count $\ell\equiv1\bmod j$
+since $jvQ\le\exp((\delta+o(1))T)$.
+
+For $\delta=1$ use $j=1$ and the first prime $v\ge1+T/\log2$.
+Take $Q$ to be the product of \emph{all} rational primes where 2
+has order $v$. Then $\log Q\le\log\Phi_v(2)=H+O(1)$.
+All multiples of $vQ$ lose every primitive ideal by the norm criterion.
+This proves Theorem~\ref{main}.
+
+\para{Why the order has to grow}
+Even rational bases at $v=3$ can have arbitrarily large $H$ with
+no simple ideal. Indeed $z^2-12y^2=-3$ has the solution $(45,13)$.
+Multiply $z+y\sqrt{12}$ by successive powers of $7+2\sqrt{12}$
+returning to the starting residue modulo 8, possible because the
+multiplier is a unit. Then $x=(z-1)/2\equiv2\bmod4$ and
+$\Phi_3(x)=3y^2$. The prime 3 cannot have order 3. For every $n=3k$
+the binomial $X^k-x$ is Eisenstein at 2 and \eqref{loss} is an
+equality. Thus allowing this fixed order with unrestricted height and
+a rational base gives failure on at least a third of the integers.
+
+\newpage\section{All radicals of rational numbers}\label{hull}
+
+Write $\alpha$ as a root of unity times $a^{1/d}$ with
+$a>0$ rational, $d$ minimal, and $a\ne1$. The positive real
+$d$th root has degree $d$ by Capelli's criterion. In fact, for
+every $j$ the positive part of $\alpha^j$ has degree $d/(d,j)$
+by the same argument. A real subfield of $\Q^{\rm ab}$ is totally
+real, so this power lies in $\Q^{\rm ab}$ precisely when
+$d/(d,j)\le2$. Since $\Q^{\rm ab}$ contains the roots of unity,
+the Galois group obtained by adjoining $\alpha$ embeds into $\mu_d$
+via the quotient of a conjugate by $\alpha$. Its order is the least
+positive $j$ with $\alpha^j\in\Q^{\rm ab}$. Thus $k=d/(d,2)$.
+In particular
+\[
+ \alpha^k=\xi\sqrt{a_0},\qquad a_0\in\Q_{>0}\setminus\{1\},
+ \qquad h\ge h_*=\tfrac12\log2 .
+\]
+The binomial is irreducible over $K_{\alpha^k}$ since it is
+irreducible even over $\Q^{\rm ab}$. For fixed $\gamma=\xi\sqrt{a_0}$
+and prescribed $k$, the condition that a $k$th root have canonical
+exponent $k$ is exactly
+$(k,\gcd_p |v_p(a_0)|)=1$. Indeed its $j$th power lies in
+$\Q^{\rm ab}$ precisely when $a_0^{j/k}$ is rational. This condition
+passes to divisors of $k$ and is periodic, so the earlier finite
+approximation proves existence of density here too.
+
+\para{Why divisibility by four matters}
+Write $\gamma=\alpha^k=\xi\sqrt{a_0}$ and retain only primes off $2R$.
+In \eqref{cut} take $\beta=\sqrt{a_0}$, of degree at most two,
+and use $\eps/2$ in place of $\eps$. Its cutoff exceeds
+$v^{2-\eps}$ for large $v$ since $h\ge h_*$. Thus \eqref{block}
+holds for either failure in Theorem~\ref{rational} with $\delta=1$.
+The extra omission at $2$ costs at most $\log2$.
+
+Put $w=v/(v,2)$ and $d=[\Q(\gamma^w):\Q]$. We claim that
+\begin{equation}\label{half}
+ w_p\le (\log p)/d .
+\end{equation}
+At every ideal of order $v$ we have $\gamma^w\equiv1$ for odd $v$
+and $\gamma^w\equiv-1$ for even $v$. The distinct conjugates of
+$\gamma^w$ have ratios in $\mu_{2t}$. They remain distinct under
+reduction at a fixed place over $p$ in a normal closure, since they
+are units there if one contributes and $p\nmid 2t$. Thus at most
+one conjugate gives the prescribed sign. Each conjugate accounts
+for $[K_\gamma:\Q(\gamma^w)]$ embeddings of $K_\gamma$.
+An ideal over $p$ with ramification index $e$ and residue degree
+$f$ accounts for $ef$ embeddings into $\overline{\Q}_p$ and
+contributes at most $f\log p/[K_\gamma:\Q]$. This proves
+\eqref{half} without any splitting assumption.
+
+Take $D=\min(d,3)$. Then $Dh\ge c_v$. Indeed $h\ge h_*$,
+and for $4\nmid v$ we have $w$ odd. In that case $d=1$ requires
+$\xi^w=\pm1$ and $a_0$ a rational square, so $h\ge\log2$.
+By \eqref{block} and \eqref{half},
+$\log n\ge(1-o(1))D\ph(v)h$.
+Use \eqref{mgf} with weights $Dw_p\le\log p$.
+The logarithm of the moment is still $o(H)$, giving probability
+at most $\exp(-(1-o(1))D H)$ for each fixed base and twist.
+
+More generally, restricting to $Dh\ge C$ for any fixed $C>0$,
+the upper density at this $v$ is at most
+$\exp(-(1-o(1))C\ph(v))$. For $t\le v^8$ sum separately at
+$D=1,2,3$, starting the dyadic heights at $C/D$ and using
+\eqref{north}. For $t>v^8$ the earlier large-twist bound sums
+to at most $\exp(-v^2)$ since $L>v^7$. Apply this with $C=c_v$
+on each of the two subsequences. These summable bounds justify
+periodic approximation for a single $v$ and for the union over $v\ge U$.
+
+\newpage
+\noindent\textbf{The first failure at a prescribed order.}\enspace
+Both matching constructions are unconditional. For $4\nmid v$,
+take $Q$ to be the product of all primes where $2$ has order $v$.
+Then
+\[
+ \log Q\le\log\Phi_v(2)=\ph(v)\log2+O(1).
+\]
+For $n=vQ\ell$ with $\ell$ odd take $k=Q\ell$ and $\alpha=2^{1/k}$.
+Since $Q$ is odd, this $k$ is odd and canonical, and every
+primitive prime downstairs is blocked. Such $n$ have least
+element $vQ$ and density $1/(2vQ)$.
+
+For $4\mid v$ take $Q$ to be the product of all rational primes
+below primitive ideals of $\sqrt2$ at $v$. These are exactly
+the primes where $2$ has order $v/2$, since $m/(m,2)=v/2$
+forces $m=v$. Thus
+\[
+ \log Q\le\log\Phi_{v/2}(2)=\ph(v)h_*+O(1).
+\]
+Every multiple $n$ of $vQ$ works with $\alpha=2^{1/(2k)}$,
+$k=n/v$, which has canonical exponent $k$. Together these
+constructions prove \eqref{fixed}, including the simple-ideal version.
+
+\para{The tail and maximum}
+Mertens' theorem gives
+$\ph(v)\ge(e^{-\gamma_{\!E}}-o(1))v/\log\log v$
+by splitting at $\log v$, since there are at most $\log v/\log\log v$
+larger prime factors. Bound the density of the union by the sum
+of the upper bounds for each $v$, splitting at $U^2$.
+Inverting the same increasing scale in the lower bound on $\log n$
+gives the upper bound for the maximum.
+
+Conversely let $v$ be the first multiple of $4\prod_{p\le(\log U)/2}p$
+above $U$. Then $v\sim U$ and
+$\ph(v)\sim e^{-\gamma_{\!E}}U/\log\log U$.
+The construction at $4\mid v$ gives the lower density bound.
+For the maximum use the same construction with
+$U=(1-\eta)e^{\gamma_{\!E}}\log N\,\log\log\log N/h_*$
+for fixed $0<\eta<1$. Then $vQ\le N$ for large $N$.
+Letting $\eta$ decrease to zero proves Theorem~\ref{rational}.
+
+\para{A small example}
+At $v=20$ the only prime where 2 has order 10 is 11, since
+$2^{10}-1=3\cdot11\cdot31$. Thus $n=220$ and
+$\alpha=2^{1/22}$ give a failure. Any order-220 ideal would give
+order 10 for 2, forcing residue characteristic 11, which divides 220.
+
+\para{The role of the analytic hypothesis}
+Theorem~\ref{rational} and the finite reduction below need only
+\[
+  \simple_m(a;0)\sim\ph(m)h(a)
+ \quad\text{uniformly for }a\in\Q_{>0}\setminus\{1\}.
+\]
+This is the rational case of \cite[Theorem 10.3]{Small}. Here is a
+direct reduction that avoids the larger-degree estimates.
+Write $\gamma=\xi\sqrt{a_0}$ as above. For each primitive $v$th root
+$z$, put $u=z/\xi$ and $m=\ord(u^2)$. Off $2R$ the contacts
+of $a_0-u^2$ split disjointly between $\gamma-z$ and $-\gamma-z$,
+with unchanged valuations. Indeed the two factors differ up to
+units by the choice of sign of $u$, and at a contact the quadratic
+extension is unramified by the unit derivative. Cyclotomic extensions
+here are unramified off $R$.
+
+By symmetry over $\Q$ each primitive $m$th root contributes equally
+to the simple sum for $a_0$ at $m$. Removing primes over $2R$ not
+dividing $m$ costs at most $\log(2v)/\ph(m)$ per root since such
+primes divide $2v$. For $J\le v^{\eps/8}$, we have
+$m\ge v^{1-\eps/8}/2$. All contributing rational primes are
+$1\bmod m$. Even counting integers in that progression shows that
+removing $p\le v^{2-\eps}$ costs at most
+\[
+ O\left((1+v^{2-\eps}/m)\log v/\ph(m)\right)=o(1)
+\]
+per root. By \eqref{tail} the retained $z$ have proportion $1-o(1)$.
+Summing gives at least $(2-o(1))H$ for both signs together, while
+\eqref{total} bounds each by $(1+o(1))H$. This proves the required
+estimate for $\gamma$ alone. The counting and blocking arguments
+are unchanged.
+
+\newpage\section{Two or four tests for the first failure}\label{tests}
+In either version of Theorem~\ref{rational}, define $Q_v(\gamma)$
+to be the product of the rational primes below qualifying ideals of
+$\gamma$ at order $v$. In the first version count every primitive
+ideal, in the second only simple ones with $p>v^{2-\eps}$.
+Each prime occurs only once. Write $2^s\Vert v$ and put
+\[
+ \mathcal G_v=
+ \begin{cases}
+ \{\sqrt2,\ \zeta_{2^s}\sqrt2\},&4\mid v,\\
+ \{\sqrt2,\ i\sqrt2,\ 1+i,\ -1+i\},&4\nmid v,
+ \end{cases}
+ \qquad
+ \mathcal D_v=\bigcup_{\gamma\in\mathcal G_v}vQ_v(\gamma)\mathbb N ,
+\]
+where $\zeta_m$ is any primitive $m$th root of unity and
+$\mathbb N$ consists of the positive integers.
+
+\begin{corollary}\label{finite}
+Under the hypothesis of Theorem~\ref{rational}, for all sufficiently
+large $v$,
+\[
+ \min\mathcal B_v=v\min_{\gamma\in\mathcal G_v}Q_v(\gamma),
+ \qquad
+ \dens\mathcal D_v=\frac1v\left(1-
+ \prod_{\gamma\in\mathcal G_v}\Big(1-\frac1{Q_v(\gamma)}\Big)\right).
+\]
+In fact $\mathcal D_v\subseteq\mathcal B_v$. The difference
+$\mathcal B_v\setminus\mathcal D_v$ has density at most
+$\exp(-(c_v+1/8)\ph(v))$ and contains no integer smaller than
+$\exp((c_v+1/8)\ph(v))$.
+\end{corollary}
+
+\begin{proof}
+For any $\gamma$ in the list, $a_0=2$ and every positive $k$ is
+canonical for a $k$th root of $\gamma$. Taking $n=vk$, the exact
+test of Section~2 says that failure is equivalent to
+$Q_v(\gamma)\mid k$, since no prime in this product divides $v$.
+This proves inclusion. Conversely, in any canonical presentation,
+reducing $k$ to $n/v$ preserves admissibility and failure
+by Lemma~\ref{binom}. Hence $Q_v(\gamma)\mid n/v$.
+
+The height $h$ belongs to $\{\tfrac12\log j:j=2,3,\ldots\}$.
+For $4\mid v$, equality $Dh=c_v$ forces $a_0=2$, $d=1$, up to
+inverting $\gamma$. For $4\nmid v$ it forces either $a_0=4$,
+$d=1$ or $a_0=2$, $d=2$, again up to inversion. Inversion and
+conjugation preserve both prime tests. In all other cases
+$Dh\ge c_v+\tfrac12\log(3/2)$, by the same list of heights and
+the square restriction for $4\nmid v$, $d=1$. Since
+$\tfrac12\log(3/2)>1/8$, the bounds of Section~\ref{hull} give
+both asserted error estimates once the equality cases have been
+reduced to $\mathcal G_v$. The minimum then follows from \eqref{fixed}.
+
+For $4\mid v$ we have $\xi^w=\pm1$. The same holds in the square
+case $a_0=4$ for $4\nmid v$. In the remaining case $w$ is odd and
+$\lambda=\sqrt2\,\xi^w$ has degree two. If real it equals $\pm\sqrt2$.
+Otherwise it is an algebraic integer of norm two, with integral trace
+$T$ satisfying
+\[
+ T^2=4+2(\xi^{2w}+\xi^{-2w}).
+\]
+The parenthesis is a rational algebraic integer, so $T$ is even.
+Since $|T|<2\sqrt2$, we get $\lambda=\pm i\sqrt2$ or $\pm1\pm i$.
+In particular $\xi^w\in\mu_8$.
+
+\newpage
+\noindent Write $\xi=\tau\eta$ with $\tau$ of two-power order and $\eta$
+of odd order $m$. In all cases $m\mid v$.
+For $\gamma_0=\tau\sqrt{a_0}$ we have
+\begin{equation}\label{strip}
+ Q_v(\gamma_0)\mid Q_v(\gamma).
+\end{equation}
+Indeed $K_{\gamma_0}$ lies in a two-power cyclotomic field.
+Take an ideal of order $v$ for $\gamma_0$ over $p$, necessarily
+$p\nmid 2v$ since $a_0=2$ or $4$. Lift to $K_{\gamma_0}(\eta)$,
+unramified here over both $K_{\gamma_0}$ and $K_\gamma$ since
+adjoining $\eta$ suffices in both cases.
+By disjointness we can vary $\eta$ through all primitive $m$th roots
+while fixing $\gamma_0$, using the same place. In the cyclic
+residue group the product retains order $v$ if the full component
+of $\gamma_0$ at each prime $q\mid m$ is not cancelled. Only when
+$q$ has the same exponent in $m$ and $v$ is there a restriction.
+It excludes one nonzero class modulo $q$. Since $q$ is odd, a
+simultaneous choice exists by the Chinese remainder theorem.
+This gives order $v$ for a conjugate of $\gamma$. The equal $v$th powers give the same valuations.
+
+If $4\mid v$, then $\tau^{2^s}=1$. Multiplication by a root of
+order dividing $2^{s-1}$ preserves order $v$ in either direction
+and preserves the $v$th power. Working in the common cyclotomic
+field, unramified away from two, reduces $\tau$ to $1$ or
+$\zeta_{2^s}$. If $4\nmid v$ and $a_0=2$, then $\tau^8=1$.
+Conjugation reduces these eight possibilities to the four listed.
+
+Finally, for $4\nmid v$, $a_0=4$, we have $\gamma_0=\pm2$.
+Set $y^2=\gamma_0$ for odd $v$ and $y^2=-\gamma_0$ for even $v$.
+At an ideal of order $v$ for $y$, the square has order $w$,
+which is odd. Thus $\gamma_0$ has order $v$ in both cases.
+Also $\gamma_0^v-1=(y^v-1)(y^v+1)$ and the second factor is a unit
+at this odd prime. The quadratic field is unramified there, giving
+$Q_v(y)\mid Q_v(\gamma_0)$. This finishes the reduction.
+
+It remains to compute the density of the union. If an odd $p$
+contributes to two products, choose conjugates of the corresponding
+entries at a single place above $p$ with order $v$ in the residue
+field. Their ratio to the power $w$ reduces to one since the signs
+agree. For $4\mid v$ that ratio is a primitive $2^s$th root, whose
+$w$th power is $-1$. Otherwise the entries are pairwise nonconjugate,
+so the ratio is a nontrivial eighth root of unity and $w$ is odd.
+Either case is impossible, since reduction is injective on roots
+of two-power order. Pairwise coprimality gives the density by the Chinese remainder theorem.
+\end{proof}
+
+\subsection*{Calculating the products}
+\noindent One can use ordinary integer factorisation. For each entry below,
+discard primes dividing $2v$ and take the product of the remaining
+distinct primes. For the simple version keep only those of exponent
+one above the cutoff. We give the integers in the order of $\mathcal G_v$.
+
+When $4\mid v$, write $w=2^b r$ with $r$ odd. Use
+\[
+ \Phi_w(2),\qquad \Phi_r(2^{2^{b-1}}).
+\]
+Indeed $\gamma$ has order $v$ exactly when $\gamma^2$ has order
+$w$. For the second entry this square is $2$ times a primitive
+$2^b$th root. The product has order $w$ exactly when $2$ has order
+$2^j r$ for some $0\le j<b$, or equivalently when $2^{2^{b-1}}$
+has order $r$. Here $\gamma^v=2^w$ and $2^{w/2}-1$ has the
+same valuation as $2^w-1$ in this second case.
+
+\newpage
+\noindent When $4\nmid v$, the four integers are
+\[
+ \Phi_w(2),\qquad \Phi_{2w}(2),\qquad
+ \N_{\Q(i)/\Q}\Phi_v(1+i),\qquad \N_{\Q(i)/\Q}\Phi_v(-1+i).
+\]
+Here $w$ is odd. Both square roots of an element of order $w$ in $\mathbb F_p^\times$
+are in the prime field, one of order $w$ and one of order $2w$.
+For the first two entries we therefore require $2$ or $-2$,
+respectively, to have order $w$. The valuation agrees by squaring,
+since $y^v+1$ is a unit at a prime of order $v$ for $y$. In either Gaussian case $\gamma^4=-4$ has
+order $w$ at a contributing ideal, so $4$ has order $2w$, $2$ has order $4w$ and $p\equiv1\bmod4$.
+Hence $p$ splits. Exactly one of the two ideals contributes, since the
+conjugates have ratio of order four. Thus the norm also records
+the individual exponent. Throughout, the cyclotomic factor has the
+valuation of the corresponding power minus one since $p\nmid 2v$.
+
+For example, at $v=20$ the two products in the unrestricted test
+are $11$ and $31$. The periodic union is
+$220\mathbb N\cup620\mathbb N$, of density
+\[
+ \frac1{20}\left(\frac1{11}+\frac1{31}-\frac1{341}\right)
+ =\frac{41}{6820}.
+\]
+This illustrates the finite test. It gives no threshold for the
+asymptotic assertions.
+
+\begingroup\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}
+\raggedright
+\bibitem{ABC} L. Alp\"oge, Anonymous and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/AbcInequalityFields.lean\#L68-L80}{Number-field $abc$ inequalities}, third conjunct of
+\texttt{AbcInequalityFields.Statement}.
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/13-abc-number-fields/src/Statements/AbcInequalityFieldsProved.lean}{Lean proof},
+readable edition by A. V. Sutherland (2026).
+\bibitem{BGH} Y. Bilu, S. Gun and H. Hong,
+\href{https://arxiv.org/abs/2108.09857v5}{Uniform explicit Stewart's theorem on
+prime factors of linear recurrences}, version 5, 2022.
+\bibitem{Dub} A. Dubickas,
+\href{https://doi.org/10.1017/S0004972718000497}{Algebraic numbers with bounded degree and Weil height},
+Bull. Aust. Math. Soc. \textbf{98} (2018), 212--220.
+\bibitem{EPS} P. Erd\H os, C. Pomerance and E. Schmutz,
+\href{https://www.math.drexel.edu/~eschmutz/PAPERS/lambda.pdf}{Carmichael's lambda function},
+Acta Arith. \textbf{58} (1991), 363--385.
+\bibitem{Own} M. Grenfell,
+\href{https://github.com/macklpgr/prescribed-prime-orders/tree/v1}{Rational primes of prescribed order in varying number fields},
+preprint, version 1 (2026).
+\bibitem{Lang} S. Lang, \emph{Algebra}, revised third edition, Springer, 2002.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf}{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\bibitem{Large} S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.01833v1}{Large rational primes below primitive divisors of algebraic powers},
+Hexagon 2612.01833v1, 2026.
+\bibitem{Stewart} S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.02055v1}{Large primitive prime factors of cyclotomic values and Stewart's 1977 conjecture},
+Hexagon 2612.02055v1, 2026.
+\bibitem{Small} S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.02704v1}{Small multiplicities in homogeneous cyclotomic values},
+Hexagon 2612.02704v1, 2026.
+\bibitem{Sch} A. Schinzel,
+\href{https://doi.org/10.1090/S0025-5718-1993-1189523-2}{An extension of the theorem on primitive divisors in algebraic number fields},
+Math. Comp. \textbf{61} (1993), 441--444.
+\bibitem{MIT} A. V. Sutherland,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/13-abc-number-fields/index.html}{Verification of the Alp\"oge--Anonymous--Claude Lean proofs},
+MIT, 16 December 2026.
+\end{thebibliography}\endgroup
+\end{document}
