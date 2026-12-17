@@ -1,6 +1,6 @@
 # How often can a radical lose its primitive divisors?
 
-Mack Grenfell · 16 December 2026 · [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Calculator](checks/supports.py)
+Mack Grenfell · 16 December 2026 · [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Calculator](checks/supports.py) · [Citation](#citation)
 
 At a prime ideal where a number has multiplicative order $n$, that prime ideal divides the $n$th power minus one for the first time. We ask which $n$ admit **some** nonzero algebraic number, other than a root of unity, with a positive power in the rationals and no such prime ideal. The radical can be chosen after $n$.
 
@@ -62,3 +62,15 @@ do
   pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex || exit 1
 done
 ```
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *How often can a radical lose its primitive divisors?* Preprint, 2026. [GitHub release v1](https://github.com/macklpgr/exceptional-orders/releases/tag/v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[Source and checks at `171eec58d338`](https://github.com/macklpgr/exceptional-orders/tree/171eec58d3382f82a4e8566fc9b610de2d6b4d4e) · [Original release PDF](https://github.com/macklpgr/exceptional-orders/releases/download/v1/exceptional-orders.pdf)
+
+SHA-256 of the release PDF
+
+`2f33ca2cb454e81085a951d04fd256514ca77c1221d2897e1ad27161eebdbd63`

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
+title: "Verification files for How often can a radical lose its primitive divisors?"
+authors:
+  - family-names: "Grenfell"
+    given-names: "Mack"
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "v1"
+date-released: "2026-12-16"
+commit: "171eec58d3382f82a4e8566fc9b610de2d6b4d4e"
+url: "https://github.com/macklpgr/exceptional-orders/releases/tag/v1"
+preferred-citation:
+  type: generic
+  title: "How often can a radical lose its primitive divisors?"
+  authors:
+    - family-names: "Grenfell"
+      given-names: "Mack"
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  year: 2026
+  date-published: "2026-12-16"
+  version: "v1"
+  url: "https://github.com/macklpgr/exceptional-orders/releases/tag/v1"
+  notes: "Preprint, GitHub release v1. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
